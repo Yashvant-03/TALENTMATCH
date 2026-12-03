@@ -1,6 +1,10 @@
-![TALENTMATCH Demo](docs/demo.gif) <!-- TODO: Replace with 30s demo GIF -->
-
 # TALENTMATCH
+
+## Demo
+
+- **Live App:** https://talentmatch-ml.streamlit.app/
+- **Video Demo:** <!-- Drag and drop your demo .mp4/.mov or .gif file here in GitHub's web editor -->
+
 
 **Transformer-based resume and job-description matching with evidence-backed skill analysis.**
 
@@ -99,6 +103,9 @@ Detailed results:
 
 ```text
 TALENTMATCH/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── app/
 │   ├── streamlit_app.py
 │   └── requirements.txt
@@ -107,8 +114,14 @@ TALENTMATCH/
 │   └── evaluation/
 ├── docs/
 │   └── architecture.md
+├── src/
+│   ├── __init__.py
+│   ├── pipeline.py
+│   └── api.py
 ├── tests/
-│   └── test_artifacts.py
+│   ├── test_artifacts.py
+│   └── test_pipeline.py
+├── Dockerfile
 ├── TALENTMATCH.ipynb
 ├── TALENTMATCH_CLEAN.ipynb
 ├── requirements.txt
@@ -198,3 +211,16 @@ python -m pytest -q tests
 ```
 
 The test suite checks required files, dataset dimensions, relevance labels, and ranking artifact validity.
+
+## 13. FastAPI & Docker
+
+Run the matching API locally:
+```bash
+uvicorn src.api:app --host 0.0.0.0 --port 8000
+```
+
+Or with Docker:
+```bash
+docker build -t talentmatch-api .
+docker run -p 8000:8000 talentmatch-api
+```
