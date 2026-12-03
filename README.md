@@ -1,3 +1,5 @@
+![TALENTMATCH Demo](docs/demo.gif) <!-- TODO: Replace with 30s demo GIF -->
+
 # TALENTMATCH
 
 **Transformer-based resume and job-description matching with evidence-backed skill analysis.**
@@ -76,14 +78,12 @@ The 60 unreviewed pairs are unknown, not negative examples.
 
 The current evaluation uses 40 reviewed pairs.
 
-| Metric | Hybrid | Sentence Transformer |
-|---|---:|---:|
-| Precision@3 (any relevant) | 0.867 | 0.867 |
-| Precision@3 (strong only) | 0.367 | 0.367 |
-| MRR (any relevant) | 1.000 | 1.000 |
-| MRR (strong only) | 1.000 | 1.000 |
-| nDCG@3 | 1.000 | 1.000 |
-| Spearman correlation | 0.852 | 0.852 |
+| Model | Precision@3 (Any) | Precision@3 (Strong) | MRR (Any) | MRR (Strong) | nDCG@3 | Spearman |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| TF-IDF Baseline | 0.867 | 0.367 | 1.000 | 1.000 | 1.000 | 0.861 |
+| Sentence Transformer (Bi-Encoder) | 0.867 | 0.367 | 1.000 | 1.000 | 1.000 | 0.852 |
+| Hybrid (Bi-Encoder + Skills) | 0.867 | 0.367 | 1.000 | 1.000 | 1.000 | 0.852 |
+| Two-Stage (Bi-Encoder + Cross-Encoder) | 0.867 | 0.367 | 1.000 | 1.000 | 0.997 | 0.831 |
 
 **Interpretation:** Hybrid and Sentence Transformer produced identical reported metrics. This evaluation does not demonstrate that adding required-skill coverage improves ranking quality.
 

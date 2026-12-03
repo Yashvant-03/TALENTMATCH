@@ -1,3 +1,5 @@
 model,precision_at_3_any,precision_at_3_strong,mrr_any,mrr_strong,ndcg_at_3,spearman
-Hybrid,0.867,0.367,1.0,1.0,1.0,0.852
-Sentence Transformer,0.867,0.367,1.0,1.0,1.0,0.852
+TF-IDF Baseline,0.867,0.367,1.0,1.0,1.0,0.861
+Sentence Transformer (Bi-Encoder),0.867,0.367,1.0,1.0,1.0,0.852
+Hybrid (Bi-Encoder + Skills),0.867,0.367,1.0,1.0,1.0,0.852
+Two-Stage (Bi-Encoder + Cross-Encoder),0.867,0.367,1.0,1.0,0.997,0.831
